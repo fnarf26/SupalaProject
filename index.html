@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="SupalaProject — an independent home for useful software, digital experiments, and playful ideas.">
+  <meta name="theme-color" content="#f2f1eb">
+  <title>SupalaProject — Make things that matter.</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand-tile" href="#home" aria-label="SupalaProject home"><img src="assets/mark.svg" alt=""></a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Open navigation" aria-controls="nav"><span></span><span></span></button>
+    <nav id="nav" class="nav" aria-label="Main navigation">
+      <a class="nav-link current" href="#home">Home</a>
+      <a class="nav-link" href="#projects">Projects</a>
+      <a class="nav-link" href="#lineup">The lineup</a>
+      <a class="nav-link" href="#principles">Principles</a>
+      <a class="nav-link" href="#studio">Studio</a>
+    </nav>
+    <div class="top-right">
+      <a class="desktop-help" href="#faq">FAQ</a>
+      <button class="icon-button" id="copyTop" aria-label="Copy this website link" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 13.5l4-4M8 16H6a4 4 0 010-8h4M16 8h2a4 4 0 010 8h-4"/></svg></button>
+      <button class="icon-button" id="themeToggle" aria-label="Switch to dark mode" title="Change theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.6 14.1A8.7 8.7 0 019.9 3.4a8.5 8.5 0 1010.7 10.7z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1"/></svg></button>
+      <a href="#lineup" class="top-cta">Explore work</a>
+    </div>
+  </header>
+  <div class="side-ticks" id="sideScroll" role="scrollbar" aria-controls="main" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Page scroll position" tabindex="0"><div class="tick-scale" id="tickScale"><div class="scroll-lens"></div><div class="read-marker"><span id="progressText">000%</span></div></div></div>
+  <div class="dust dust-left" aria-hidden="true"></div>
+  <div class="dust dust-right" aria-hidden="true"></div>
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="water" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.015 0.05" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+  <aside class="section-nav" aria-label="Jump to section">
+    <a href="#home" data-section="home">SupalaProject</a><a href="#projects" data-section="projects">The projects</a><a href="#lineup" data-section="lineup">Lineup</a><a href="#principles" data-section="principles">Principles</a><a href="#studio" data-section="studio">Supala Studio</a><a href="#start" data-section="start">Get started</a>
+  </aside>
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="hero-deco" aria-hidden="true">
+        <div class="hero-orbit o1" id="orbit1"></div><div class="hero-orbit o2" id="orbit2"></div><div class="hero-orbit o3" id="orbit3"></div>
+        <!-- 1. Large centerpiece: Sculpted layered Mega Mendung (outline only) -->
+        <svg class="mega mega-center" viewBox="0 0 640 280" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke-width="3.6" d="M24 162C68 152 94 128 130 116C150 84 196 72 232 86C256 54 306 42 344 58C380 36 436 48 456 84C494 78 538 98 560 120C580 126 598 126 616 120C592 142 566 156 536 168C512 204 460 220 416 208C392 242 332 248 298 226C262 250 198 238 176 212C136 220 90 202 68 180C52 174 38 170 24 162Z"/>
+          <path stroke-width="2.8" d="M92 160C128 150 156 130 186 122C206 96 244 88 274 100C298 76 340 70 370 86C404 74 446 92 466 116C496 116 524 128 548 138C524 152 496 164 468 172C446 196 406 206 372 194C348 216 306 218 282 200C254 218 206 208 188 188C154 192 120 176 92 160Z"/>
+          <path stroke-width="3.2" d="M254 176C236 134 274 90 326 94C364 96 376 132 348 148C326 160 306 142 316 124C324 112 340 118 338 130"/>
+          <path stroke-width="3.2" d="M384 126C398 166 362 206 312 202C276 200 264 166 290 150C310 138 330 154 320 172C312 184 296 178 298 166"/>
+        </svg>
+        <!-- 2. Top-left large: Stacked tiered Mega Mendung (outline only) -->
+        <svg class="mega mega-1" viewBox="0 0 560 320" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke-width="3.4" d="M180 76C174 44 218 24 252 40C274 50 286 64 310 68C294 84 268 92 240 86C222 82 214 66 228 58C238 52 248 62 240 70"/>
+          <path stroke-width="3.4" d="M108 154C138 134 160 104 198 102C228 100 250 112 276 112C312 112 342 130 374 144C342 158 310 164 274 162C242 160 218 176 184 174C152 172 128 164 108 154Z"/>
+          <path stroke-width="2.8" d="M182 154C168 142 182 118 206 122C224 126 226 148 208 150C196 152 194 138 204 136"/>
+          <path stroke-width="3.6" d="M28 228C82 212 122 184 178 180C226 176 266 196 312 190C362 182 402 156 446 164C482 170 508 192 538 200C492 222 442 252 384 264C328 276 278 260 226 268C178 276 138 294 94 276C68 266 64 238 88 232C106 228 112 246 98 254"/>
+          <path stroke-width="2.8" d="M126 228C168 214 210 202 256 208C298 214 334 218 378 202C412 190 442 190 472 200C436 220 392 238 342 244C294 250 248 236 202 242C168 246 144 240 126 228Z"/>
+          <path stroke-width="2.8" d="M352 218C372 208 394 214 392 230C390 242 372 244 368 234C364 226 376 222 382 228"/>
+        </svg>
+        <!-- 3. Bottom-right large: Twin opposing-swirl Mega Mendung (outline only) -->
+        <svg class="mega mega-2" viewBox="0 0 600 250" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke-width="3.6" d="M22 160C76 144 114 110 156 84C194 60 242 42 284 62C312 76 314 112 288 122C266 130 248 112 258 94C266 80 284 86 282 100"/>
+          <path stroke-width="3.6" d="M294 66C340 50 388 74 432 96C478 120 526 126 576 140C526 160 478 184 422 192C374 198 334 218 288 202C258 190 254 152 282 140C306 130 326 150 314 170C304 184 286 178 290 162"/>
+          <path stroke-width="3.4" d="M22 160C78 174 128 194 184 196C222 198 250 212 282 202"/>
+          <path stroke-width="2.6" d="M92 156C136 144 166 118 204 102C222 94 238 98 242 114C244 134 218 158 176 164C144 168 118 164 92 156Z"/>
+          <path stroke-width="2.6" d="M336 112C372 104 410 120 452 134C476 142 496 144 514 146C476 160 436 172 392 172C362 172 342 162 336 144"/>
+        </svg>
+        <!-- 4. Top-right medium: Layered Cirebon crest Mega Mendung (outline only) -->
+        <svg class="mega mega-3" viewBox="0 0 500 240" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke-width="3.4" d="M22 148C66 138 98 110 132 94C160 80 184 54 226 52C264 50 296 76 334 80C368 84 402 104 434 114C452 120 468 120 482 116C458 138 426 156 386 164C352 172 324 196 278 196C236 196 208 174 170 170C128 166 86 172 48 160C36 156 28 152 22 148Z"/>
+          <path stroke-width="2.6" d="M84 146C118 136 146 114 176 104C202 94 224 76 254 78C284 80 308 100 340 106C368 112 394 122 418 128C390 144 360 156 326 160C296 164 274 176 244 172C212 168 190 154 156 154C128 154 104 152 84 146Z"/>
+          <path stroke-width="3" d="M214 152C196 134 214 100 248 102C272 104 282 126 266 140C252 152 232 142 238 128C242 118 254 122 252 130"/>
+          <path stroke-width="2.6" d="M286 116C312 108 338 120 356 132C334 146 306 150 282 142"/>
+          <path stroke-width="2.8" d="M306 58C334 38 378 36 404 54C422 66 416 90 396 90C382 90 378 76 388 72"/>
+        </svg>
+        <!-- 5. Bottom-left medium: Flowing wave-scroll Mega Mendung (outline only) -->
+        <svg class="mega mega-4" viewBox="0 0 500 240" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke-width="3.4" d="M20 156C64 140 94 108 134 90C170 74 212 68 250 88C280 104 316 102 352 114C390 126 424 126 462 116C438 144 402 168 358 178C314 188 274 176 234 190C192 204 148 202 112 182C86 168 54 166 20 156Z"/>
+          <path stroke-width="2.6" d="M84 154C118 138 148 114 184 106C214 100 240 108 268 118C298 128 334 128 374 134C346 152 312 164 274 164C238 164 210 174 174 172C138 170 110 162 84 154Z"/>
+          <path stroke-width="3" d="M180 158C158 144 168 112 200 112C224 112 234 134 218 148C204 160 186 148 192 134C196 124 208 128 206 136"/>
+          <path stroke-width="2.6" d="M242 134C272 126 302 132 328 142C302 154 272 158 242 150"/>
+          <path stroke-width="2.8" d="M270 76C296 52 338 42 368 58C388 68 386 94 364 96C348 98 342 82 354 76C362 72 370 78 366 84"/>
+        </svg>
+      </div>
+      <div class="hero-apps" id="heroApps"></div>
+      <div class="hero-inner">
+        <div class="wordmark" aria-label="SUPALAPROJECT"><svg aria-hidden="true" viewBox="1 5 66 66"><path d="M12 13 50 6 65 21 29 28 17 38 51 31 64 45 47 64 9 70 2 53 39 46 50 37 15 44 3 29z" fill="currentColor"/></svg><span>UPALAPROJECT</span></div>
+        <h1>Make things that matter.</h1>
+        <p class="hero-copy">An independent space for useful software, digital experiments, and ideas brought to life.</p>
+        <div class="hero-actions"><a class="button primary" href="#lineup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Explore projects</a><a class="button secondary" href="#studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v16H4zM8 8h8m-8 4h8m-8 4h5"/></svg>Meet the studio</a></div>
+        <div class="hero-links"><button id="copyHero" title="Copy page link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/></svg> Copy link</button><a href="#principles">Our principles</a><button id="openBriefHero">Start a brief</button></div>
+        <p class="micro hero-note">INDONESIA BASED &nbsp;·&nbsp; INDEPENDENT PROJECT STUDIO</p>
+        <p class="hero-sub">From a single idea to something you can actually use. <a href="#projects">Take a closer look.</a></p>
+        <p class="hero-tags">BUILD &nbsp;·&nbsp; EXPERIMENT &nbsp;·&nbsp; ITERATE</p>
+      </div>
+      <div class="hero-bottom"><span>SUPALAPROJECT &copy; 2026</span><a href="#projects">SCROLL TO EXPLORE <span>↓</span></a></div>
+    </section> 
+    <section class="frame" id="projects">
+      <div class="section-head"><span>01 / The projects</span><span>Software · Ideas · Experiences</span></div>
+      <div class="project-intro">
+        <div class="intro-copy"><h2>Different ideas.<br>One <span class="blue">purpose.</span></h2><p class="lead">From small utilities to interactive worlds, SupalaProject is a place to explore how software can solve problems, spark curiosity, and make everyday work better.</p><div class="mini-actions"><a class="button primary" href="#lineup">Explore the lineup</a><button class="button secondary" id="copyIntro">Copy this page</button></div><p class="micro">WEB EXPERIENCES &nbsp;·&nbsp; CREATIVE UTILITIES &nbsp;·&nbsp; SYSTEMS</p><p class="fine">A mix of existing experiments and proposed directions. Each one starts with a question and becomes something to try.</p></div>
+        <div class="app-grid" id="appGrid" aria-label="Project shortcuts"></div>
+      </div>
+      <div class="share-row"><span>Share</span><button id="copyShare">Copy link</button><span class="share-caption">Made for curious minds.</span></div>
+    </section>
+    <section class="frame" id="lineup">
+      <div class="section-head"><span>02 / The lineup</span><span>Pick a project to explore</span></div>
+      <div class="lineup-heading"><div><h2>Explore the <span class="blue">work.</span></h2><p>Projects, prototypes, and directions in development.</p></div><div class="filters" aria-label="Filter projects"><button class="filter chosen" data-filter="all" aria-pressed="true">All</button><button class="filter" data-filter="tools" aria-pressed="false">Tools</button><button class="filter" data-filter="experiences" aria-pressed="false">Experiences</button><button class="filter" data-filter="systems" aria-pressed="false">Systems</button></div></div>
+      <div class="cards" id="cards" aria-live="polite"></div>
+    </section>
+    <section class="frame" id="principles">
+      <div class="section-head"><span>03 / Principles</span><span>Ideas made with intention</span></div>
+      <div class="principles-intro"><h2>Build with<br><span class="blue">intent.</span></h2><p class="lead">Good software begins with a clear purpose. The details, from the first interaction to the last line of code, should make that purpose easier to realize.</p></div>
+      <div class="principles-grid">
+        <article><span class="micro">01 / CLARITY</span><h3>Useful first.</h3><p>Start with the real problem. The interface should make the next step obvious.</p></article>
+        <article><span class="micro">02 / CONTROL</span><h3>Built for people.</h3><p>Make thoughtful defaults, offer meaningful choices, and keep users in control.</p></article>
+        <article><span class="micro">03 / CURIOSITY</span><h3>Experiment freely.</h3><p>Try the unusual idea. Build a prototype, learn what works, and iterate.</p></article>
+        <article><span class="micro">04 / CRAFT</span><h3>Details matter.</h3><p>Care for the small interactions: readable type, quick responses, and clean boundaries.</p></article>
+        <article><span class="micro">05 / SIMPLICITY</span><h3>Keep it lean.</h3><p>Use the right tools for the job, and avoid complexity that does not help the user.</p></article>
+        <article><span class="micro">06 / TRUST</span><h3>Make it durable.</h3><p>Think about privacy, reliability, and the long life of the things we build.</p></article>
+      </div>
+    </section>
+    <section class="frame" id="studio">
+      <div class="section-head"><span>04 / Supala Studio</span><span>The ideas behind the work</span></div>
+      <div class="studio"><div class="studio-copy"><span class="micro">THE INDEPENDENT STUDIO</span><h2>Imagine.<br>Build.<br><span class="blue">Refine.</span></h2><p class="lead">SupalaProject is a digital playground for exploring the intersection of engineering, design, and imagination. A project is never just a screen. It is an experience waiting to become useful.</p><a class="button primary" href="#start">Build something together</a></div><div class="studio-art"><div class="studio-grid" aria-hidden="true"></div><div class="orb" id="studioOrb" aria-hidden="true"><div class="orb-surface"></div><svg viewBox="0 0 200 200"><path d="M32 46 133 21 173 62 77 83 45 111 138 91 173 130 128 179 27 194 8 151 104 130 137 101 41 121 10 82z" fill="currentColor"/></svg></div><div class="studio-coords" aria-hidden="true"><span>X 034.80</span><span>Y 128.00</span><span>LAB / 001</span></div><div class="studio-caption" aria-hidden="true">IDEA → PROTOTYPE → EXPERIENCE</div></div></div>
+    </section>
+    <section class="frame" id="faq">
+      <div class="section-head"><span>05 / FAQ</span><span>A few things to know</span></div>
+      <div class="faq"><h2>Common<br><span class="blue">questions.</span></h2><div class="questions">
+        <details><summary>What is SupalaProject?<span>+</span></summary><p>It is an independent project studio, a place for exploring software ideas, useful tools and interactive experiences.</p></details>
+        <details><summary>Are all projects available?<span>+</span></summary><p>Not yet. The lineup distinguishes existing experiments from proposed concepts. Each project detail describes its current direction.</p></details>
+        <details><summary>Can I suggest a project?<span>+</span></summary><p>Yes. Use the project brief builder below to outline your idea. The draft stays on this device until you choose to copy or download it.</p></details>
+      </div></div>
+    </section>
+    <section id="start" class="start"><div class="start-grid" aria-hidden="true"></div><span class="micro">06 / THE NEXT IDEA</span><h2>Let's make<br>something <span>real.</span></h2><p>Have an idea? Give it a starting point.</p><button class="button light" id="openBrief">Create a project brief</button><p class="micro">NO SUBMISSION REQUIRED · YOUR DRAFT STAYS LOCAL</p></section>
+  </main>
+  <footer class="footer"><div class="footer-main"><div class="footer-brand"><div class="small-wordmark"><img src="assets/mark.svg" alt="">SUPALAPROJECT</div><p>Independent software, digital experiments and ideas.</p></div><div><h3>Explore</h3><a href="#projects">Projects</a><a href="#lineup">Lineup</a><a href="#principles">Principles</a><a href="#studio">Studio</a></div><div><h3>Studio</h3><a href="#faq">FAQ</a><button id="openBriefFooter">Project brief</button><button id="copyFooter">Copy site link</button></div><div><h3>Keep exploring</h3><a href="#home">Back to top</a><span>Based in Indonesia</span><span>Independent by design</span></div></div><div class="footer-bottom"><span>© 2026 SupalaProject</span><span>Make things that matter.</span></div></footer>
+  <dialog id="projectDialog" aria-labelledby="detailTitle"><div class="dialog-head"><span class="micro">PROJECT / DETAIL</span><button class="close-dialog" data-close="projectDialog" aria-label="Close project details">×</button></div><div id="projectDetail"></div></dialog>
+  <dialog id="briefDialog" aria-labelledby="briefTitle"><div class="dialog-head"><span class="micro">SUPALA / STUDIO</span><button class="close-dialog" data-close="briefDialog" aria-label="Close project brief">×</button></div><h2 id="briefTitle">Start a project.</h2><p class="dialog-desc">Outline your idea, then copy or download a brief. Nothing is sent automatically.</p><form id="briefForm"><label>Project name<input id="briefName" name="name" maxlength="120" placeholder="My next idea" required></label><label>Project type<select id="briefType"><option>Website / landing page</option><option>Web application</option><option>Mobile app</option><option>Automation / developer tool</option><option>Interactive experience</option><option>Other</option></select></label><label>What are you building?<textarea id="briefIdea" rows="3" maxlength="2000" placeholder="Describe the problem, audience, and desired result" required></textarea></label><label>Timeline (optional)<input id="briefTimeline" maxlength="120" placeholder="e.g. 2 weeks"></label><div class="brief-actions"><button class="button primary" type="submit">Generate brief</button><button class="button secondary" type="button" id="clearBrief">Clear</button></div></form><div class="brief-result" id="briefResult" hidden><label for="briefOutput">Your brief</label><textarea id="briefOutput" readonly rows="7"></textarea><div class="brief-actions"><button class="button primary" id="copyBrief">Copy brief</button><button class="button secondary" id="downloadBrief">Download .txt</button></div></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
