@@ -40,21 +40,13 @@ dialog{background:var(--paper);color:var(--ink);border:1px solid var(--border);p
 @keyframes hero-arrive{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:no-preference){.hero-inner{animation:hero-arrive .55s cubic-bezier(.2,.7,.2,1) both}}
 
-/* ===== Section titles (right rail) ===== */
-.section-nav{position:fixed;right:46px;top:calc(var(--nav-h) + 24px);bottom:30px;width:180px;z-index:15;pointer-events:none;font-size:15px;font-weight:800;letter-spacing:-.01em;text-transform:uppercase;line-height:1.15;color:var(--faint)}
+/* ===== Section titles (floating right) ===== */
+.section-nav{position:fixed;right:54px;top:calc(var(--nav-h) + 24px);bottom:52px;width:190px;z-index:15;pointer-events:none;font-size:15px;font-weight:800;letter-spacing:-.01em;text-transform:uppercase;line-height:1.15;color:var(--faint)}
 .section-nav a{position:absolute;right:0;top:0;display:inline-flex;pointer-events:none;white-space:nowrap;transform-origin:right top;transform:scale(var(--s,1));transition:color .3s,opacity .3s}
-.section-nav a .ch{display:inline-block;pointer-events:auto;padding:3px 0;will-change:transform}
+.section-nav a .ch{display:inline-block;pointer-events:auto;padding:3px 0;text-shadow:0 1px 12px var(--paper),0 0 4px var(--paper);will-change:transform}
 .section-nav a.active,.section-nav a:hover{color:var(--ink);opacity:1}
 .section-nav a.passed{opacity:.6}
 .section-nav a.upcoming{opacity:.85}
-@media(min-width:1200px){
- :root{--rail:230px}
- body{padding-right:var(--rail)}
- body::after{content:"";position:fixed;top:var(--nav-h);bottom:0;right:var(--rail);width:1px;background:var(--border);z-index:14;pointer-events:none}
- .dust-right{display:none}
- .hero .wordmark{font-size:min(6.2vw,92px)}
- .toast{left:calc(50% - var(--rail) / 2)}
-}
 @media(max-width:1199px){.section-nav{display:none}}
 
 /* ===== Cleaner hero ===== */
