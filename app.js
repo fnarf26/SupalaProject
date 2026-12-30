@@ -1,5 +1,6 @@
 "use strict";
 const projects=[
+ {id:"ngunx",name:"NGUN-",accent:"X",short:"NGUN-X",category:"Download manager · New",group:"tools",status:"Desktop app",color:"#2ba1b9",dark:"#094154",kind:"download",iconImg:"assets/ngunx-icon.png",featured:true,desc:"A native download manager for Windows and Linux with multi-threaded segmented downloads, persistent pause and resume, and a live speed limiter.",detail:"NGUN-X (Ngunduh Cross) is built with Go, Wails v2, React, and SQLite. It splits each file into parallel HTTP Range connections, remembers progress per segment, and offers a local bridge for Chrome and Firefox extensions.",features:["Segmented downloads with 8 connections by default, configurable up to 32","Pause and resume that carry over between app restarts","Queues, daily scheduler, speed limiter, and automatic file categories"],tags:["Go","Wails","React"],link:"https://github.com/fnarf26/NGUN-X",linkLabel:"View on GitHub"},
  {id:"auroka",name:"Auro",accent:"ka",short:"Auroka",category:"Personal finance",group:"systems",status:"Web app",color:"#2563eb",dark:"#004ac6",kind:"finance",iconImg:"assets/auroka-icon.svg",desc:"A personal finance web app with ledger balance calculation, monthly budget charts, and granular expense tracking.",detail:"Built with Next.js, TypeScript, and 4-tier Clean Architecture to help users understand money, manage wallets, and track spending through a centralized ledger system.",features:["Dynamic ledger balance calculation across wallets","100% monthly income budget allocation donut chart","Header-detail transactions, friend orders, and worthiness ratings"],tags:["Next.js","Finance"],link:"https://github.com/mazkama/auroka",linkLabel:"View on GitHub"},
  {id:"megawe",name:"Me",accent:"gawe",short:"Megawe",category:"Career workflow",group:"tools",status:"In development",color:"#68a5ff",dark:"#205ec8",kind:"jobs",desc:"An application to record your job applications and assist throughout the hiring process.",detail:"Megawe organizes every job application you submit in one place—tracking companies, positions, application stages, and key steps so you stay prepared from submission to interview.",features:["Structured log of all active and past job applications","Stage tracking across applied, screening, interview, and offer","Guided workflow tools to assist the application process"],tags:["Productivity","Career"]},
  {id:"ranu",name:"Danau ",accent:"Ranu",short:"Danau Ranu",category:"Interactive game",group:"experiences",status:"Playable experiment",color:"#4fd5af",dark:"#08765c",kind:"lake",desc:"A multiplayer fishing-world experiment set beside a scenic lake.",detail:"An interactive browser game built around fishing, exploration, and meeting other players in a shared world.",features:["Shared fishing-world concept","Exploration and collection","Designed for desktop and mobile play"],tags:["Web","Game"],link:"https://mancing.kuloalan.online/",linkLabel:"Open project"},
@@ -9,6 +10,7 @@ const projects=[
  {id:"wgarage",name:"W",accent:"Garage",short:"WGarage",category:"POS & Inventory",group:"systems",status:"Web app",color:"#f97316",dark:"#9a3412",kind:"pos",iconImg:"assets/wgarage-icon.png",desc:"A full-stack stock management and Point of Sale (POS) system for motorcycle parts and workshop stores.",detail:"Built with Next.js, TypeScript, Prisma, and MySQL—featuring role-based access for admins and cashiers, SKU/barcode POS checkout, stock mutation audits, and 58mm/80mm thermal receipt printing.",features:["Fast POS checkout with SKU/barcode search and Rupiah calculation","Real-time stock tracking, restock, opname, and StockMovement audit","58mm & 80mm thermal receipt printing with transaction history"],tags:["Next.js","POS","MySQL"],link:"https://github.com/fnarf26/WGarage",linkLabel:"View on GitHub"}
 ];
 const icons={
+ download:'<path d="M16.5 4v17m-7-7 7 7 7-7M6 28h21"/>',
  finance:'<rect x="4" y="8" width="23" height="18" rx="3"/><path d="M7 8V6a2 2 0 012-2h14a2 2 0 012 2v2"/><path d="M21 15h7v6h-7a3 3 0 010-6z"/><circle cx="22" cy="18" r=".8"/>',
  jobs:'<rect x="4" y="10" width="25" height="17" rx="3"/><path d="M12 10V7a2 2 0 012-2h5a2 2 0 012 2v3"/><path d="M4 16h25"/><path d="M13 21l2.5 2.5L20 19"/>',
  lake:'<path d="M4 15c7-8 14-8 22-3-8 9-15 9-22 3zm18-2 7-6 1 13-8-5M7 15h.1M3 23c6-2 9 2 14 0s8-2 13 0"/><circle cx="9" cy="15" r="1"/>',
@@ -19,6 +21,7 @@ const icons={
 const byId=id=>document.getElementById(id);
 const icon=p=>'<span class="app-icon'+(p.iconImg?' has-img':'')+'" style="--app:'+p.color+'">'+(p.iconImg?'<img src="'+p.iconImg+'" alt="">':'<svg viewBox="0 0 33 33" aria-hidden="true">'+icons[p.kind]+'</svg>')+'</span>';
 function graph(p){
+ if(p.kind==="download")return '<svg class="mock-graph" viewBox="0 0 320 84"><rect x="14" y="12" width="9" height="11" rx="1.5" fill="#2ba1b9"/><rect x="30" y="13" width="70" height="3" rx="1.5" fill="#d8e3e8"/><rect x="30" y="19" width="230" height="3" rx="1.5" fill="#232c33"/><rect x="30" y="19" width="150" height="3" rx="1.5" fill="#2ba1b9"/><rect x="274" y="15" width="32" height="5" rx="1.5" fill="#4a5963"/><rect x="14" y="28" width="9" height="11" rx="1.5" fill="#4d909d"/><rect x="30" y="29" width="61" height="3" rx="1.5" fill="#d8e3e8"/><rect x="30" y="35" width="230" height="3" rx="1.5" fill="#232c33"/><rect x="30" y="35" width="210" height="3" rx="1.5" fill="#4d909d"/><rect x="274" y="31" width="32" height="5" rx="1.5" fill="#4a5963"/><rect x="14" y="44" width="9" height="11" rx="1.5" fill="#c5b095"/><rect x="30" y="45" width="52" height="3" rx="1.5" fill="#d8e3e8"/><rect x="30" y="51" width="230" height="3" rx="1.5" fill="#232c33"/><rect x="30" y="51" width="92" height="3" rx="1.5" fill="#c5b095"/><rect x="274" y="47" width="32" height="5" rx="1.5" fill="#4a5963"/><rect x="14.0" y="64" width="33" height="10" rx="2" fill="#232c33"/><rect class="seg" style="--i:0" x="14.0" y="64" width="30" height="10" rx="2" fill="#2ba1b9"/><rect x="51.5" y="64" width="33" height="10" rx="2" fill="#232c33"/><rect class="seg" style="--i:1" x="51.5" y="64" width="24" height="10" rx="2" fill="#2ba1b9"/><rect x="89.0" y="64" width="33" height="10" rx="2" fill="#232c33"/><rect class="seg" style="--i:2" x="89.0" y="64" width="27" height="10" rx="2" fill="#2ba1b9"/><rect x="126.5" y="64" width="33" height="10" rx="2" fill="#232c33"/><rect class="seg" style="--i:3" x="126.5" y="64" width="17" height="10" rx="2" fill="#2ba1b9"/><rect x="164.0" y="64" width="33" height="10" rx="2" fill="#232c33"/><rect class="seg" style="--i:4" x="164.0" y="64" width="29" height="10" rx="2" fill="#2ba1b9"/><rect x="201.5" y="64" width="33" height="10" rx="2" fill="#232c33"/><rect class="seg" style="--i:5" x="201.5" y="64" width="21" height="10" rx="2" fill="#2ba1b9"/><rect x="239.0" y="64" width="33" height="10" rx="2" fill="#232c33"/><rect class="seg" style="--i:6" x="239.0" y="64" width="14" height="10" rx="2" fill="#2ba1b9"/><rect x="276.5" y="64" width="33" height="10" rx="2" fill="#232c33"/><rect class="seg" style="--i:7" x="276.5" y="64" width="25" height="10" rx="2" fill="#2ba1b9"/></svg>';
  if(p.kind==="finance")return '<svg class="mock-graph" viewBox="0 0 180 90"><circle cx="46" cy="46" r="25" fill="none" stroke="#2c323d" stroke-width="11"/><circle cx="46" cy="46" r="25" fill="none" stroke="#f0c951" stroke-width="11" stroke-dasharray="78 158" transform="rotate(-90 46 46)"/><circle cx="46" cy="46" r="25" fill="none" stroke="#4fd5af" stroke-width="11" stroke-dasharray="48 158" stroke-dashoffset="-78" transform="rotate(-90 46 46)"/><circle cx="46" cy="46" r="25" fill="none" stroke="#68a5ff" stroke-width="11" stroke-dasharray="32 158" stroke-dashoffset="-126" transform="rotate(-90 46 46)"/><text x="46" y="49" fill="#f7e6a3" font-size="8" font-family="monospace" text-anchor="middle">100%</text><rect x="88" y="14" width="82" height="22" rx="3" fill="#232830" stroke="#f0c95155"/><rect x="94" y="20" width="28" height="4" rx="1" fill="#f0c951"/><rect x="94" y="27" width="46" height="4" rx="1" fill="#7c8798"/><rect x="88" y="42" width="82" height="36" rx="3" fill="#1e232a"/><path d="M96 70 112 60 128 64 146 50 162 54" fill="none" stroke="#f0c951" stroke-width="2"/><circle cx="146" cy="50" r="2.5" fill="#4fd5af"/><circle cx="162" cy="54" r="2.5" fill="#f0c951"/></svg>';
  if(p.kind==="jobs")return '<svg class="mock-graph" viewBox="0 0 180 90"><g fill="#222731"><rect x="6" y="10" width="52" height="72" rx="4"/><rect x="64" y="10" width="52" height="72" rx="4"/><rect x="122" y="10" width="52" height="72" rx="4"/></g><g fill="#8ea4c8" font-size="5.5" font-family="monospace"><text x="12" y="20">APPLIED</text><text x="70" y="20">INTERVIEW</text><text x="128" y="20">OFFER</text></g><rect x="11" y="26" width="42" height="15" rx="2.5" fill="#2f3949"/><rect x="15" y="30" width="22" height="3" rx="1" fill="#68a5ff"/><rect x="15" y="35" width="30" height="2.5" rx="1" fill="#6e7c91"/><rect x="11" y="45" width="42" height="15" rx="2.5" fill="#2f3949"/><rect x="15" y="49" width="26" height="3" rx="1" fill="#9cc2ff"/><rect x="15" y="54" width="20" height="2.5" rx="1" fill="#6e7c91"/><rect x="69" y="26" width="42" height="18" rx="2.5" fill="#263b57" stroke="#68a5ff"/><rect x="73" y="31" width="24" height="3" rx="1" fill="#eef5ff"/><rect x="73" y="37" width="30" height="2.5" rx="1" fill="#68a5ff"/><rect x="127" y="26" width="42" height="18" rx="2.5" fill="#1e3c38" stroke="#4fd5af"/><path d="M142 35l3.5 3.5 7-7" fill="none" stroke="#4fd5af" stroke-width="2" stroke-linecap="round"/></svg>';
  if(p.kind==="lake")return '<svg class="mock-landscape" viewBox="0 0 200 110" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s'+p.id+'" x2="0" y2="1"><stop stop-color="#96bdc5"/><stop offset="1" stop-color="#d3c7a9"/></linearGradient></defs><path fill="url(#s'+p.id+')" d="M0 0h200v110H0z"/><path fill="#526f71" d="M0 61 43 19 75 52 117 12 155 51 175 24 200 52v58H0z"/><path fill="#304e46" d="M0 67 35 36 83 68 131 40 180 70 200 45v65H0z"/><path fill="#578f91" d="M0 73q90-15 200 0v37H0z"/><path stroke="#adcaca" d="M0 82h86m28-3h70m-111 16h107" opacity=".7"/><path fill="#8e805b" d="M0 110h38l54-23-9-8-56 15H0z"/><path stroke="#d9e6df" stroke-width="1.2" d="M90 84l12-22 23 16"/><circle cx="104" cy="62" r="3" fill="#f6db92"/></svg>';
@@ -29,29 +32,20 @@ function graph(p){
 }
 const preview=p=>'<div class="preview" style="--app:'+p.color+';background:linear-gradient(140deg,'+p.dark+',#232630 75%)"><div class="mock-window"><div class="mock-bar"><i></i><i></i><i></i><span>'+p.short.toUpperCase()+' / '+p.status.toUpperCase()+'</span></div><div class="mock-layout"><div class="mock-aside"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mock-content">'+graph(p)+'</div></div></div></div>';
 byId("appGrid").innerHTML=projects.map(p=>'<button class="app-shortcut" data-detail="'+p.id+'" aria-label="Explore '+p.short+'">'+icon(p)+'<span>'+p.short+'</span></button>').join("");
-const heroOrbits=[
- {deg:-152,rx:.46,ry:.40,r:-8},
- {deg:176,rx:.45,ry:.36,r:6},
- {deg:136,rx:.39,ry:.36,r:-4},
- {deg:-92,rx:.36,ry:.36,r:5},
- {deg:-28,rx:.46,ry:.40,r:7},
- {deg:4,rx:.45,ry:.36,r:-6},
- {deg:44,rx:.39,ry:.36,r:4}
-];
+const heroOrbits=projects.map((p,i)=>({deg:-112.5+i*360/projects.length,r:i%2?5:-6}));
 const heroSection=byId("home"),heroApps=byId("heroApps"),orbit1=byId("orbit1"),orbit2=byId("orbit2"),orbit3=byId("orbit3");
-heroApps.innerHTML=projects.map((p,i)=>{const s=heroOrbits[i%heroOrbits.length];return '<button class="hero-app" tabindex="-1" data-detail="'+p.id+'" aria-label="Explore '+p.short+'" style="--app:'+p.color+'"><span class="hero-bob" style="--r:'+s.r+'deg;--d:'+(i*-1.1)+'s">'+icon(p)+'</span></button>'}).join("");
+heroApps.innerHTML=projects.map((p,i)=>{const s=heroOrbits[i];return '<button class="hero-app" tabindex="-1" data-detail="'+p.id+'" aria-label="Explore '+p.short+'" style="--app:'+p.color+'"><span class="hero-bob" style="--r:'+s.r+'deg;--d:'+(i*-1.1)+'s">'+icon(p)+'</span></button>'}).join("");
 const heroAppEls=[...heroApps.querySelectorAll(".hero-app")];
 const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
 let orbitAngle=0,scrollVel=0,scrollDir=1,lastScrollY=window.scrollY,lastOrbitTime=0,orbitRaf=0;
 function positionHeroOrbit(){
  const w=heroSection.clientWidth,h=heroSection.clientHeight;
- const maxRx=Math.min(w*0.45,640),maxRy=Math.min((h-60)*0.39,335);
+ const rx=Math.min(w*0.41,600),ry=Math.min(h*0.36,330);
+ const bend=v=>Math.sign(v)*Math.pow(Math.abs(v),0.5);
  heroAppEls.forEach((el,i)=>{
-  const s=heroOrbits[i%heroOrbits.length];
-  const rad=(s.deg+orbitAngle)*Math.PI/180;
-  const rx=maxRx*(s.rx/0.46),ry=maxRy*(s.ry/0.36);
-  el.style.setProperty("--ox",(Math.cos(rad)*rx).toFixed(1)+"px");
-  el.style.setProperty("--oy",(Math.sin(rad)*ry).toFixed(1)+"px");
+  const rad=(heroOrbits[i].deg+orbitAngle)*Math.PI/180;
+  el.style.setProperty("--ox",(bend(Math.cos(rad))*rx).toFixed(1)+"px");
+  el.style.setProperty("--oy",(bend(Math.sin(rad))*ry).toFixed(1)+"px");
  });
  if(orbit1)orbit1.style.setProperty("--rot",(orbitAngle*0.9).toFixed(2)+"deg");
  if(orbit2)orbit2.style.setProperty("--rot",(orbitAngle*-0.65).toFixed(2)+"deg");
@@ -107,8 +101,24 @@ if(studioOrb){
 }
 function renderCards(filter="all"){
  const visible=projects.filter(p=>filter==="all"||p.group===filter);
- byId("cards").innerHTML=visible.map(p=>'<article class="card" style="--app:'+p.color+';--app-dark:'+p.dark+'"><div class="card-label"><strong>'+String(projects.indexOf(p)+1).padStart(2,"0")+'</strong><span>'+p.category+'</span></div>'+preview(p)+'<div class="card-body">'+icon(p)+'<h3>'+p.name+'<span>'+p.accent+'</span></h3><p>'+p.desc+'</p><div class="tags"><span class="tag status">'+p.status+'</span>'+p.tags.map(t=>'<span class="tag">'+t+'</span>').join("")+'</div><button class="card-more" data-detail="'+p.id+'">Explore '+p.short+'</button></div></article>').join("");
+ byId("cards").innerHTML=visible.map(p=>'<article class="card'+(p.featured&&filter==="all"?" featured":"")+'" style="--app:'+p.color+';--app-dark:'+p.dark+'"><div class="card-label"><strong>'+String(projects.indexOf(p)+1).padStart(2,"0")+'</strong><span>'+p.category+'</span></div>'+preview(p)+'<div class="card-body">'+icon(p)+'<h3>'+p.name+'<span>'+p.accent+'</span></h3><p>'+p.desc+'</p><div class="tags"><span class="tag status">'+p.status+'</span>'+p.tags.map(t=>'<span class="tag">'+t+'</span>').join("")+'</div><button class="card-more" data-detail="'+p.id+'">Explore '+p.short+'</button></div></article>').join("");
+ watchReveal(byId("cards").querySelectorAll(".card"));
 }
+// Scroll reveal: headings slide up line by line, blocks fade in with a small stagger
+let revealObserver=null;
+if("IntersectionObserver" in window&&!reduceMotion.matches){
+ document.documentElement.classList.add("reveal-on");
+ revealObserver=new IntersectionObserver(entries=>entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");revealObserver.unobserve(en.target)}}),{threshold:.12});
+}
+function watchReveal(els){
+ if(!revealObserver)return;
+ [...els].forEach((el,i)=>{el.style.setProperty("--i",i%3);el.classList.add("reveal");revealObserver.observe(el)});
+}
+document.querySelectorAll(".frame h2,.start h2").forEach(el=>{
+ el.innerHTML=el.innerHTML.split(/<br\s*\/?>/i).map((line,i)=>'<span class="ln"><span style="--l:'+i+'">'+line+'</span></span>').join(" ");
+ if(revealObserver){el.classList.add("lines");revealObserver.observe(el)}
+});
+watchReveal(document.querySelectorAll(".principles-grid article"));
 renderCards();
 let activeFilter="all";
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>{x.classList.toggle("chosen",x===b);x.setAttribute("aria-pressed",String(x===b))});renderCards(activeFilter)}));
@@ -155,57 +165,64 @@ sectionLinks.forEach(a=>{
  a.setAttribute("aria-label",text);
  a.innerHTML=[...text].map((ch,ci)=>'<span class="ch" aria-hidden="true" style="--ci:'+ci+'">'+(ch===" "?"&nbsp;":ch)+'</span>').join("");
 });
-let lastNavSection="",prevNavIdx=-1,navLockUntil=0,ticking=false;
-function layoutSectionNav(activeSection,instant=false){
+// Section titles. Every title waits in the bottom queue and docks at the top when its
+// section is reached. Each has its own trigger point, and a title only starts moving after
+// its neighbour is past half way, so two titles never travel as one block (down or up).
+const NAV_GAP=26,NAV_TIME=620,NAV_SPREAD=.24;
+const navState=sectionLinks.map(a=>({a,chars:[...a.querySelectorAll(".ch")],p:0,goal:0,s:1,y:[]}));
+let navRaf=0,navLast=0,navReady=false,ticking=false;
+const clamp01=v=>Math.max(0,Math.min(1,v));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const mix=(a,b,t)=>a+(b-a)*t;
+function setNavGoals(){
+ const y=window.scrollY,max=maxScroll(),n=navState.length,at=[24];
+ for(let i=n-1;i>0;i--){
+  const top=byId(navState[i].a.dataset.section).getBoundingClientRect().top+y;
+  at[i]=Math.min(top-window.innerHeight*.42,(i===n-1?max-4:at[i+1]-60));
+ }
+ navState.forEach((st,i)=>{st.goal=y>=at[i]?1:0});
+}
+function drawSectionNav(){
  const navH=sectionNav.clientHeight;
  if(!navH)return;
- const mapped=activeSection==="faq"?"studio":activeSection;
- let curIdx=sectionLinks.findIndex(a=>a.dataset.section===mapped);
- if(curIdx<0)curIdx=0;
- const total=sectionLinks.length,noAnim=instant||prevNavIdx<0;
- if(noAnim)sectionNav.classList.add("no-anim");
- let wave=0;
- sectionLinks.forEach((a,i)=>{
-  let y,scale,isPassed=false,isActive=false;
-  if(curIdx===0){
-   const gap=25;
-   y=navH-(total-i)*gap-4;
-   isActive=i===0;
-   scale=isActive?1.12:0.96;
-  }else{
-   const passedGap=20,upcomingGap=25;
-   isPassed=i<curIdx;
-   isActive=i===curIdx;
-   if(isPassed){
-    y=i*passedGap;
-    scale=0.74;
-   }else if(isActive){
-    y=curIdx*passedGap+6;
-    scale=1.22;
-   }else{
-    y=navH-(total-i)*upcomingGap-4;
-    scale=0.96;
-   }
-  }
-  const prevTop=a.dataset.zone==="top",nowTop=curIdx>0&&i<=curIdx;
-  const changedZone=prevNavIdx>=0&&prevTop!==nowTop;
-  a.dataset.zone=nowTop?"top":"bottom";
-  const rowDelay=noAnim?0:(changedZone?(wave++)*45:0);
-  a.classList.toggle("active",isActive);
-  a.classList.toggle("passed",isPassed);
-  a.classList.toggle("upcoming",!isPassed&&!isActive);
-  a.style.setProperty("--s",scale);
-  a.style.setProperty("--row-d",rowDelay+"ms");
-  a.style.setProperty("--y",(y/scale).toFixed(1)+"px");
+ const n=navState.length;
+ let active=0;
+ navState.forEach((st,i)=>{if(st.p>=.5)active=i});
+ navState.forEach((st,i)=>{
+  const next=navState[i+1]?ease(navState[i+1].p):0;
+  const scale=mix(mix(i===0?1.12:.96,1.22,ease(st.p)),.78,st.p>0?next:0);
+  const from=navH-(n-i)*NAV_GAP-4,to=i*NAV_GAP,count=Math.max(1,st.chars.length-1);
+  st.a.style.setProperty("--s",scale.toFixed(3));
+  st.chars.forEach((ch,ci)=>{
+   const t=ease(clamp01(st.p*(1+NAV_SPREAD)-ci/count*NAV_SPREAD));
+   ch.style.transform="translate3d(0,"+(mix(from,to,t)/scale).toFixed(1)+"px,0)";
+  });
+  st.a.classList.toggle("active",i===active);
+  st.a.classList.toggle("passed",i<active);
+  st.a.classList.toggle("upcoming",i>active);
  });
- if(noAnim){sectionNav.offsetHeight;sectionNav.classList.remove("no-anim")}
- prevNavIdx=curIdx;
 }
-sectionLinks.forEach(a=>a.addEventListener("click",()=>{
- navLockUntil=performance.now()+850;
- lastNavSection=a.dataset.section;
- layoutSectionNav(lastNavSection);
-}));
+function stepSectionNav(now){
+ const dt=Math.min(50,now-navLast);navLast=now;
+ const pending=navState.filter(st=>st.p!==st.goal).length;
+ const step=dt/(NAV_TIME/(1+Math.max(0,pending-1)*.45));
+ let moving=false;
+ navState.forEach((st,i)=>{
+  if(st.p===st.goal)return;
+  moving=true;
+  if(st.goal===1){const prev=navState[i-1];if(st.p===0&&prev&&prev.p<.92)return;st.p=Math.min(1,st.p+step)}
+  else{const nx=navState[i+1];if(st.p===1&&nx&&nx.p>.08)return;st.p=Math.max(0,st.p-step)}
+ });
+ drawSectionNav();
+ navRaf=moving?requestAnimationFrame(stepSectionNav):0;
+}
+function updateSectionNav(){
+ setNavGoals();
+ if(reduceMotion.matches||!navReady){
+  navState.forEach(st=>{st.p=st.goal});navReady=true;drawSectionNav();return;
+ }
+ if(!navRaf){navLast=performance.now();navRaf=requestAnimationFrame(stepSectionNav)}
+}
 function updateScroll(){
  const total=document.documentElement.scrollHeight-window.innerHeight,p=total>0?Math.max(0,Math.min(1,window.scrollY/total)):0;
  byId("progressText").textContent=String(Math.round(p*100)).padStart(3,"0")+"%";
@@ -213,14 +230,27 @@ function updateScroll(){
  sideScroll.setAttribute("aria-valuenow",String(Math.round(p*100)));
  let cur="home";
  for(const id of tracked){if(byId(id).getBoundingClientRect().top<window.innerHeight*.32)cur=id}
- sectionNav.classList.toggle("home-nav",cur==="home");
- if(performance.now()>=navLockUntil&&cur!==lastNavSection){
-  lastNavSection=cur;
-  layoutSectionNav(cur);
- }
+ updateSectionNav();
  document.querySelectorAll(".nav-link").forEach(a=>a.classList.toggle("current",a.hash==="#"+cur));
  ticking=false;
 }
 window.addEventListener("scroll",()=>{if(!ticking){requestAnimationFrame(updateScroll);ticking=true}},{passive:true});
-window.addEventListener("resize",()=>{updateScroll();layoutSectionNav(lastNavSection||"home",true)});
+window.addEventListener("resize",()=>{updateScroll();drawSectionNav()});
+window.addEventListener("load",()=>{updateScroll();drawSectionNav()});
 updateScroll();
+
+const mmGroups=[...document.querySelectorAll(".mm-group")];
+let mmX=0,mmY=0,mmTX=0,mmTY=0,mmRaf=0;
+function moveClouds(){
+ mmX+=(mmTX-mmX)*.06;mmY+=(mmTY-mmY)*.06;
+ const sy=Math.min(window.scrollY,heroSection.offsetHeight);
+ mmGroups.forEach(g=>{
+  const d=+g.dataset.depth,side=g.classList.contains("g-tl")||g.classList.contains("g-bl")?-1:1;
+  g.style.transform="translate3d("+(mmX*22*d+side*sy*.12*d).toFixed(1)+"px,"+(mmY*14*d+sy*.14*d).toFixed(1)+"px,0)";
+ });
+ mmRaf=Math.abs(mmTX-mmX)+Math.abs(mmTY-mmY)>.002?requestAnimationFrame(moveClouds):0;
+}
+function queueClouds(){if(!mmRaf&&!reduceMotion.matches)mmRaf=requestAnimationFrame(moveClouds)}
+heroSection.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;mmTX=e.clientX/window.innerWidth-.5;mmTY=e.clientY/window.innerHeight-.5;queueClouds()});
+window.addEventListener("scroll",queueClouds,{passive:true});
+queueClouds();
